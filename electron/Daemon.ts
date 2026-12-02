@@ -5,12 +5,17 @@ import { spawn, execSync } from "child_process";
 import Lbry from "lbry";
 import { daemonCredentials, daemonEnvironment } from "./daemonAuth";
 
+const daemonDir = process.env.NODE_ENV === "production"
+  ? path.join(process.resourcesPath, "static", "daemon")
+  : path.join(__static, "daemon");
+const armDaemonPath = path.join(daemonDir, "lbrynet-arm64");
+
 export default class Daemon {
   static lbrynetPath =
     process.env.LBRY_DAEMON ||
-    (process.env.NODE_ENV === "production"
-      ? path.join(process.resourcesPath, "static/daemon", "lbrynet")
-      : path.join(__static, "daemon/lbrynet"));
+    (process.platform === "darwin" && process.arch === "arm64" && fs.existsSync(armDaemonPath)
+      ? armDaemonPath
+      : path.join(daemonDir, "lbrynet"));
 
   static headersPath =
     process.env.LBRY_DAEMON ||

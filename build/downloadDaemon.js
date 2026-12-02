@@ -63,7 +63,7 @@ const downloadDaemon = targetPlatform =>
               });
             })
         )
-        .then(() => del(`${daemonFilePath}*`))
+        .then(() => del(daemonFilePath))
         .then()
         .then(() => {
           const zip = new AdmZip(tmpZipPath);
@@ -74,6 +74,7 @@ const downloadDaemon = targetPlatform =>
           }
 
           zip.extractEntryTo(entry, daemonDir, false, true);
+          if (daemonPlatform !== 'windows') fs.chmodSync(daemonFilePath, 0o755);
         })
         .then(() => {
           console.log(`\x1b[32msuccess\x1b[0m Daemon downloaded! - v${daemonVersion}`);

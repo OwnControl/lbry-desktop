@@ -18,7 +18,7 @@
     "name": "LBRY Inc.",
     "email": "hello@lbry.com"
   },
-  "main": "./dist/electron/main.js",
+  "main": "main.js",
   "scripts": {
     "analyze": "source-map-explorer --only-mapped dist/electron/webpack/ui*.js --html dist/sourceMap.html",
     "compile:electron": "cross-env DISABLE_V8_COMPILE_CACHE=1 node --max_old_space_size=4096 ./node_modules/webpack/bin/webpack.js --config webpack.electron.config.js",

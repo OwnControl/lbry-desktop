@@ -128,7 +128,7 @@ jobs:
         node-version: [22.x]
         os:
           - ubuntu-latest
-          - macos-15-intel
+          - macos-15
           - windows-latest
     runs-on: ${{ matrix.os }}
     continue-on-error: true
@@ -147,6 +147,11 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: sidecar/seeder/go.mod
+      - uses: actions/setup-python@v5
+        if: runner.os == 'macOS'
+        with:
+          python-version: '3.10'
+          architecture: arm64
       - name: Download blockchain headers
         run: |
           mkdir -p ./static/daemon
@@ -160,12 +165,24 @@ jobs:
       # PR builds never publish. The release is named "v" + package.json version,
       # so tag the commit to match (v1.0.3 <-> "version": "1.0.3").
       - name: Build
+        shell: bash
         run: |
           yarn dlx cross-env
           yarn --network-timeout 600000
           node build/buildSeeder.js --require
           yarn compile
-          yarn electron-builder build --publish onTag
+          if [ "$RUNNER_OS" = macOS ]; then
+            bash build/buildMacArmDaemon.sh
+            mv static/daemon/seeder "$RUNNER_TEMP/seeder-arm64"
+            TARGET_ARCH=x64 node build/buildSeeder.js --require
+            mv static/daemon/seeder "$RUNNER_TEMP/seeder-x64"
+            lipo -create "$RUNNER_TEMP/seeder-arm64" "$RUNNER_TEMP/seeder-x64" -output static/daemon/seeder
+            lipo -verify_arch x86_64 arm64 static/daemon/seeder
+            lipo -verify_arch x86_64 static/daemon/lbrynet
+            yarn electron-builder build --mac --universal --publish onTag
+          else
+            yarn electron-builder build --publish onTag
+          fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NOTARIZATION_USERNAME: ${{ secrets.NOTARIZATION_USERNAME }}
@@ -190,6 +207,17 @@ jobs:
           DEFAULT_LANGUAGE: en
           KNOWN_APP_DOMAINS: lbry.tv,lbry.lat,odysee.com
           CHANNEL_STAKED_LEVEL_VIDEO_COMMENTS: 0
+
+      - name: Verify the universal macOS app
+        if: runner.os == 'macOS'
+        run: |
+          app=dist/electron/mac-universal/LBRY.app/Contents
+          daemon="$app/Resources/static/daemon"
+          lipo -verify_arch x86_64 arm64 "$app/MacOS/LBRY"
+          lipo -verify_arch x86_64 arm64 "$daemon/seeder"
+          lipo -verify_arch x86_64 "$daemon/lbrynet"
+          lipo -verify_arch arm64 "$daemon/lbrynet-arm64"
+          test -x "$daemon/lbrynet" && test -x "$daemon/lbrynet-arm64" && test -x "$daemon/seeder"
 
       - uses: actions/upload-artifact@v4
         if: |

@@ -114,6 +114,11 @@ Yarn version this repo pins.
 
 `yarn build` builds the production app into `dist/` with [electron-builder](https://www.electron.build/).
 
+**macOS:** The release workflow builds a universal app for Intel and Apple Silicon.
+The universal release requires macOS 14 (Sonoma) or later. To build the native daemon
+for local development on Apple Silicon, install native Python 3.10 and the Xcode command-line
+tools, run `yarn`, then run `bash build/buildMacArmDaemon.sh` before `yarn dev`.
+
 **Linux:** on recent Ubuntu, Electron stops at startup with "The SUID sandbox helper binary was found,
 but is not configured correctly". Give its sandbox helper the permissions it asks for, and again after
 each `yarn` install:

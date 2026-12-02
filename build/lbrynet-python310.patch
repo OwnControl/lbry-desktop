@@ -1,0 +1,20 @@
+--- a/lbry/torrent/session.py
++++ b/lbry/torrent/session.py
+@@ -22,9 +22,9 @@
+         self._loop = loop
+         self._executor = executor
+         self._handle: libtorrent.torrent_handle = handle
+-        self.started = asyncio.Event(loop=loop)
+-        self.finished = asyncio.Event(loop=loop)
+-        self.metadata_completed = asyncio.Event(loop=loop)
++        self.started = asyncio.Event()
++        self.finished = asyncio.Event()
++        self.metadata_completed = asyncio.Event()
+         self.size = 0
+         self.total_wanted_done = 0
+         self.name = ''
+--- a/lbry/extras/daemon/daemon.py
++++ b/lbry/extras/daemon/daemon.py
+@@ -4984 +4984 @@
+-        peer_q = asyncio.Queue(loop=self.component_manager.loop)
++        peer_q = asyncio.Queue()

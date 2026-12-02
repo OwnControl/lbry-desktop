@@ -27,7 +27,9 @@
     "entitlements": "build/entitlements.mac.plist",
     "entitlementsInherit": "build/entitlements.mac.plist",
     "hardenedRuntime": true,
-    "gatekeeperAssess": false
+    "gatekeeperAssess": false,
+    "minimumSystemVersion": "14.0",
+    "x64ArchFiles": "Contents/Resources/static/daemon/{lbrynet,lbrynet-arm64,seeder}"
   },
   "dmg": {
     "iconSize": 128,
@@ -105,5 +107,11 @@
     ]
   },
   "artifactName": "${productName}_${version}.${ext}",
-  "afterSign": "./build/afterSignHook.js"
+  "afterSign": "./build/afterSignHook.js",
+  "extraResources": [
+    {
+      "from": "static/daemon",
+      "to": "static/daemon"
+    }
+  ]
 }

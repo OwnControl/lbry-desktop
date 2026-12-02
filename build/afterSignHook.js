@@ -4,13 +4,13 @@ const fs = require('fs');
 const path = require('path');
 var electron_notarize = require('electron-notarize');
 
-module.exports = async function() {
+module.exports = async function(context) {
   if (process.env.RUNNER_OS !== 'macOS') {
     return;
   }
 
   const appId = 'io.lbry.LBRY';
-  const appPath = path.resolve(__dirname, '../dist/electron/mac/LBRY.app');
+  const appPath = path.join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`);
 
   if (!fs.existsSync(appPath)) {
     console.log(`Cannot find application at: ${appPath}`);
