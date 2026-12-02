@@ -22,7 +22,7 @@ cd "$work_dir/sdk"
 patch -p1 < "$root/build/lbrynet-python310.patch"
 MACOSX_DEPLOYMENT_TARGET=14.0 "$python" -m PyInstaller --onefile --target-architecture arm64 \
   --name lbrynet-arm64 --paths . lbry/extras/cli.py
-lipo -verify_arch arm64 dist/lbrynet-arm64
+lipo dist/lbrynet-arm64 -verify_arch arm64
 LBRY_DATA_DIR="$work_dir/data" LBRY_WALLET_DIR="$work_dir/wallet" LBRY_DOWNLOAD_DIR="$work_dir/downloads" \
   dist/lbrynet-arm64 --version | grep -Fx "lbrynet $sdk_version"
 mkdir -p "$root/static/daemon"

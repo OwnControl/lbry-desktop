@@ -177,8 +177,8 @@ jobs:
             TARGET_ARCH=x64 node build/buildSeeder.js --require
             mv static/daemon/seeder "$RUNNER_TEMP/seeder-x64"
             lipo -create "$RUNNER_TEMP/seeder-arm64" "$RUNNER_TEMP/seeder-x64" -output static/daemon/seeder
-            lipo -verify_arch x86_64 arm64 static/daemon/seeder
-            lipo -verify_arch x86_64 static/daemon/lbrynet
+            lipo static/daemon/seeder -verify_arch x86_64 arm64
+            lipo static/daemon/lbrynet -verify_arch x86_64
             yarn electron-builder build --mac --universal --publish onTag
           else
             yarn electron-builder build --publish onTag
@@ -213,10 +213,10 @@ jobs:
         run: |
           app=dist/electron/mac-universal/LBRY.app/Contents
           daemon="$app/Resources/static/daemon"
-          lipo -verify_arch x86_64 arm64 "$app/MacOS/LBRY"
-          lipo -verify_arch x86_64 arm64 "$daemon/seeder"
-          lipo -verify_arch x86_64 "$daemon/lbrynet"
-          lipo -verify_arch arm64 "$daemon/lbrynet-arm64"
+          lipo "$app/MacOS/LBRY" -verify_arch x86_64 arm64
+          lipo "$daemon/seeder" -verify_arch x86_64 arm64
+          lipo "$daemon/lbrynet" -verify_arch x86_64
+          lipo "$daemon/lbrynet-arm64" -verify_arch arm64
           test -x "$daemon/lbrynet" && test -x "$daemon/lbrynet-arm64" && test -x "$daemon/seeder"
 
       - uses: actions/upload-artifact@v4
