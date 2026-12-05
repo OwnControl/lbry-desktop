@@ -2,7 +2,7 @@ name: Node.js CI
 
 on:
   push:
-    branches: [master, macos-universal-514]
+    branches: [master]
     # Pushing a version tag (e.g. v1.0.3) builds the release: electron-builder
     # uploads the installers to a draft GitHub release for that version (#664).
     tags: ['v*']
@@ -120,7 +120,7 @@ jobs:
   # The Windows, macOS and Linux installer builds are slow, so they run for release tags and by hand,
   # not on every PR or push to master (#776). The smoke job above still launches the built app.
   build:
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/macos-universal-514'
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     needs: ['lint']
     name: 'build'
     strategy:
