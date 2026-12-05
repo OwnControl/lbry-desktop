@@ -42,13 +42,22 @@ export default function YrblHelp(props: Props) {
             {/* @ts-expect-error - TS2322 (ts-migration) */}
             <Button button="secondary" icon={ICONS.BUY} label={"Buy Credits"} navigate={`/$/${PAGES.BUY}`} />
             {includeWalletLink && (
-              <Button
-                // @ts-expect-error - TS2322 (ts-migration)
-                icon={ICONS.RECEIVE}
-                button="secondary"
-                label={__("Your Address")}
-                navigate={`/$/${PAGES.RECEIVE}`}
-              />
+              <>
+                <Button
+                  // @ts-expect-error - TS2322 (ts-migration)
+                  icon={ICONS.RECEIVE}
+                  button="secondary"
+                  label={__("Your Address")}
+                  navigate={`/$/${PAGES.RECEIVE}`}
+                />
+                <Button
+                  // @ts-expect-error - TS2322 (ts-migration)
+                  icon={ICONS.LOCK}
+                  button="secondary"
+                  label={__("Backup")}
+                  navigate={`/$/${PAGES.BACKUP}`}
+                />
+              </>
             )}
           </div>
         }
