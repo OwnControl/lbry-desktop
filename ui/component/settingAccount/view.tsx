@@ -60,7 +60,7 @@ export default function SettingAccount(props: Props) {
                 button="inverse"
                 label={__("Manage")}
                 icon={ICONS.ARROW_RIGHT}
-                navigate={`/$/${PAGES.BACKUP}`}
+                navigate={`/$/${PAGES.SETTINGS_BACKUP}`}
               />
             </SettingsRow>
             {/* @endif */}
