@@ -1,11 +1,14 @@
 //@ts-nocheck
 import { connect } from "react-redux";
-import { doGetNewAddress } from "redux/actions/wallet";
+import { doGetNewAddress, doUpdateBalance } from "redux/actions/wallet";
 import WalletSetup from "./view";
 
-// When a wallet has just been made, fetch its receive address so the page fills in.
+// Refresh wallet details after setup finishes.
 const perform = (dispatch: Dispatch) => ({
-  onWalletReady: () => dispatch(doGetNewAddress()),
+  onWalletReady: () => {
+    dispatch(doGetNewAddress());
+    dispatch(doUpdateBalance());
+  },
 });
 
 export default connect(null, perform)(WalletSetup);
